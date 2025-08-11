@@ -2,7 +2,6 @@
 'use client'
 import { useState } from 'react'
 import { db } from '@/lib/db/dexie'
-import { v4 as uuidv4 } from 'uuid'
 import { woSchema, wnscSchema } from '@/lib/validators'
 
 type Company = 'OMAN_OIL'|'NAMA'
@@ -23,7 +22,7 @@ export default function RecordForm({pref}:{pref:Company}){
   async function onSave(){
     setError('')
     try{
-      const id = uuidv4()
+      const id = crypto.randomUUID()
       const now = new Date().toISOString() // creation time is allowed to use 'now' internally
       if(refType==='WO'){
         const payload: any = {
